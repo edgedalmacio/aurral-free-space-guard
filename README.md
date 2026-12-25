@@ -1,0 +1,29 @@
+# Free Space Guard for Aurral
+
+Pauses Aurral's download queue when the disk holding your Library runs low on free space, and resumes it when there is room again. It works like **Minimum Free Space** in Radarr and Sonarr, and uses the same unit, so you can copy the same number.
+
+## Install
+
+1. In Aurral, open **Settings > Plugins > Install from link** and paste this repository's URL.
+2. Set **Minimum free space (MB)**, then select **Test** to see how much space Aurral can see.
+3. Turn the plugin on. Leave **Admin access** on: Aurral only lets admins pause the queue.
+
+## How it works
+
+- It checks each time a download is queued, and once an hour so it can resume after you free up space.
+- Below the minimum, it pauses the whole queue, including playlists and Flows. Requests wait; they are not lost.
+- It resumes only a pause it made itself. If you paused the queue, it stays paused.
+- **Extra space before resuming** stops the queue from switching on and off near the limit.
+
+## Good to know
+
+- Aurral has no check *before* queueing, so a download can start before the pause takes effect. Downloads already running finish.
+- If you resume the queue by hand while space is still low, the next check pauses it again. Lower the minimum or turn the plugin off instead.
+- If you turn off or remove the plugin while it has the queue paused, resume downloads yourself in Aurral's Activity.
+- It measures free space on the disk, not the size of your Library. It never deletes anything.
+
+Tested against the Aurral 3.5.2 API with a mock server. Aurral's plugin API is in beta and can change.
+
+## Development
+
+`npm test` needs Node 22 or newer and has no dependencies. MIT license.

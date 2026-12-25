@@ -1,0 +1,33 @@
+{
+  "id": "free-space-guard",
+  "name": "Free Space Guard",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Pauses Aurral's download queue when the disk holding your Library runs low on free space, and resumes it when there is room again.",
+  "uses": ["Free space on your Library disk", "Aurral's download queue"],
+  "settings": [
+    {
+      "key": "minFreeMb",
+      "label": "Minimum free space (MB)",
+      "type": "number",
+      "required": true,
+      "default": 10240,
+      "min": 1,
+      "step": 1,
+      "help": "Downloads pause below this. Uses the same unit as Minimum Free Space in Radarr and Sonarr, so you can copy that number. 10240 is 10 GB."
+    },
+    {
+      "key": "resumeMarginMb",
+      "label": "Extra space before resuming (MB)",
+      "type": "number",
+      "default": 1024,
+      "min": 0,
+      "step": 1,
+      "help": "How far above the minimum free space must rise before downloads resume. Stops the queue from switching on and off."
+    }
+  ],
+  "test": true,
+  "events": ["download.queued"],
+  "schedule": "1h",
+  "apiAccess": true
+}
