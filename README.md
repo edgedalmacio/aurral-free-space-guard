@@ -10,7 +10,7 @@ Pauses Aurral's download queue when the disk holding your Library runs low on fr
 
 ## How it works
 
-- It checks each time a download is queued, and once an hour so it can resume after you free up space.
+- It checks each time a download is queued, and every 15 minutes so it can resume after you free up space.
 - Below the minimum, it pauses the whole queue, including playlists and Flows. Requests wait; they are not lost.
 - It resumes only a pause it made itself. If you paused the queue, it stays paused.
 - **Extra space before resuming** stops the queue from switching on and off near the limit.
