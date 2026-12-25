@@ -1,7 +1,7 @@
 {
   "id": "free-space-guard",
   "name": "Free Space Guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "api": 1,
   "description": "Pauses Aurral's download queue when the disk holding your Library runs low on free space, and resumes it when there is room again.",
   "uses": ["Free space on your Library disk", "Aurral's download queue"],
@@ -27,7 +27,7 @@
     }
   ],
   "test": true,
-  "events": ["download.queued"],
+  "events": ["download.queued", "download.finished"],
   "schedule": "15m",
   "apiAccess": true
 }

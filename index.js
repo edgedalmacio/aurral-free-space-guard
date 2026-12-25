@@ -90,5 +90,5 @@ export default {
     };
   },
   scheduled: check,
-  events: { "download.queued": check },
+  events: { "download.queued": check, "download.finished": check },
 };

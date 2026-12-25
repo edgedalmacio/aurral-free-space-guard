@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, mkdtemp, rm, statfs } from "node:fs/promises";
+import { access, mkdtemp, readFile, rm, statfs } from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
@@ -90,9 +90,15 @@ test("recovers when pausing fails", async () => {
   await run(OK());
   assert.equal(queue.paused, false);
 });
-test("checks when a download is queued", async () => {
-  await plugin.events["download.queued"]({ settings: LOW(), libraryFolder: folder, dataFolder: folder, api });
-  assert.equal(queue.paused, true);
+for (const event of ["download.queued", "download.finished"]) {
+  test(`checks on ${event}`, async () => {
+    await plugin.events[event]({ settings: LOW(), libraryFolder: folder, dataFolder: folder, api });
+    assert.equal(queue.paused, true);
+  });
+}
+test("exports a function for every event in the manifest", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url)));
+  assert.deepEqual(Object.keys(plugin.events).sort(), manifest.events.sort());
 });
 test("explains missing access and bad settings", async () => {
   await assert.rejects(run(OK(), { api: undefined }), /Admin access/);
