@@ -26,7 +26,7 @@ Pausing and resuming are tested in a real Aurral every day, on its latest releas
 
 ## Development
 
-`npm test` needs Node 22 or newer and has no dependencies. `node compat/run.mjs` tries the plugin in a real, temporary Aurral and needs Docker.
+`npm test` needs Node 26, the version Aurral uses, and has no dependencies. `node compat/run.mjs` tries the plugin in a real, temporary Aurral and needs Docker.
 
 To release, raise `version` in `manifest.json` and `package.json` and push to `main`. GitHub tests it and publishes the zip that Aurral installs.
 
