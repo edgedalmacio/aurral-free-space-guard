@@ -1,6 +1,6 @@
 # Free Space Guard for Aurral
 
-Pauses Aurral's download queue when the disk holding your Library runs low on free space, and resumes it when there is room again. It works like **Minimum Free Space** in Radarr and Sonarr, and uses the same unit, so you can copy the same number.
+Pauses [Aurral](https://github.com/lklynet/aurral)'s download queue when the disk holding your Library runs low on free space, and resumes it when there is room again. It works like **Minimum Free Space** in [Radarr](https://github.com/Radarr/Radarr) and [Sonarr](https://github.com/Sonarr/Sonarr), and uses the same unit, so you can copy the same number.
 
 ## Install
 
@@ -22,8 +22,14 @@ Pauses Aurral's download queue when the disk holding your Library runs low on fr
 - If you turn off or remove the plugin while it has the queue paused, resume downloads yourself in Aurral's Activity.
 - It measures free space on the disk, not the size of your Library. It never deletes anything.
 
-Tested against the Aurral 3.5.2 API with a mock server. Aurral's plugin API is in beta and can change.
+Pausing has worked on a real Aurral 3.5.2 server. Resuming has only been tested with a mock server. Aurral's plugin API is in beta and can change.
 
 ## Development
 
-`npm test` needs Node 22 or newer and has no dependencies. MIT license.
+`npm test` needs Node 22 or newer and has no dependencies.
+
+To release, raise `version` in `manifest.json` and `package.json` and push to `main`. GitHub tests it and publishes the zip that Aurral installs.
+
+This is a separate project, not affiliated with Aurral, Radarr or Sonarr.
+
+MIT license.
