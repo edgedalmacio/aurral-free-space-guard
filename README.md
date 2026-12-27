@@ -1,6 +1,7 @@
 # Free Space Guard for Aurral
 
-[![Aurral compatibility](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/compatibility.yml/badge.svg)](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/compatibility.yml)
+[![Aurral latest](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/aurral-latest.yml/badge.svg)](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/aurral-latest.yml)
+[![Aurral nightly](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/aurral-nightly.yml/badge.svg)](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/aurral-nightly.yml)
 [![Release](https://img.shields.io/github/v/release/edgedalmacio/aurral-free-space-guard)](https://github.com/edgedalmacio/aurral-free-space-guard/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/edgedalmacio/aurral-free-space-guard/total)](https://github.com/edgedalmacio/aurral-free-space-guard/releases)
 
