@@ -1,0 +1,41 @@
+# Tries the plugin in a real, temporary Aurral every day, before people run into a change.
+name: Aurral compatibility
+
+on:
+  schedule:
+    - cron: "27 1 * * *" # 09:27 in Singapore
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Latest release (fix now)
+            image: ghcr.io/lklynet/aurral:latest
+          - name: Nightly build (early warning)
+            image: ghcr.io/lklynet/aurral:nightly
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: image
+        run: |
+          docker pull -q ${{ matrix.image }}
+          echo "id=$(docker image inspect -f '{{.Id}}' ${{ matrix.image }})" >> "$GITHUB_OUTPUT"
+      - name: Skip if this Aurral and this plugin already passed together
+        id: passed
+        uses: actions/cache@v6
+        with:
+          path: passed.txt
+          key: passed-${{ steps.image.outputs.id }}-${{ github.sha }}
+      - if: steps.passed.outputs.cache-hit != 'true'
+        run: node compat/run.mjs ${{ matrix.image }} && date > passed.txt

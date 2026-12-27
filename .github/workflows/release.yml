@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+      - run: node compat/run.mjs ghcr.io/lklynet/aurral:latest
 
   release:
     if: github.event_name == 'push'

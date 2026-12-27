@@ -17,16 +17,16 @@ Pauses [Aurral](https://github.com/lklynet/aurral)'s download queue when the dis
 
 ## Good to know
 
-- Aurral has no check *before* queueing, and Aurral 3.5.2 doesn't tell plugins about songs people request from the Library. The first song after space runs low can still download; the queue pauses when it finishes.
+- Aurral has no check *before* queueing, and Aurral 3.5.2 doesn't tell plugins about songs people request from the Library or add to playlists. The first song after space runs low can still download; the queue pauses when it finishes.
 - If you resume the queue by hand while space is still low, the next check pauses it again. Lower the minimum or turn the plugin off instead.
 - If you turn off or remove the plugin while it has the queue paused, resume downloads yourself in Aurral's Activity.
 - It measures free space on the disk, not the size of your Library. It never deletes anything.
 
-Pausing has worked on a real Aurral 3.5.2 server. Resuming has only been tested with a mock server. Aurral's plugin API is in beta and can change.
+Pausing and resuming are tested in a real Aurral every day, on its latest release and its nightly build. Aurral's plugin API is in beta and can change.
 
 ## Development
 
-`npm test` needs Node 22 or newer and has no dependencies.
+`npm test` needs Node 22 or newer and has no dependencies. `node compat/run.mjs` tries the plugin in a real, temporary Aurral and needs Docker.
 
 To release, raise `version` in `manifest.json` and `package.json` and push to `main`. GitHub tests it and publishes the zip that Aurral installs.
 
