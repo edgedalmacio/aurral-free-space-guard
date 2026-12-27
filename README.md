@@ -1,5 +1,9 @@
 # Free Space Guard for Aurral
 
+[![Aurral compatibility](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/compatibility.yml/badge.svg)](https://github.com/edgedalmacio/aurral-free-space-guard/actions/workflows/compatibility.yml)
+[![Release](https://img.shields.io/github/v/release/edgedalmacio/aurral-free-space-guard)](https://github.com/edgedalmacio/aurral-free-space-guard/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/edgedalmacio/aurral-free-space-guard/total)](https://github.com/edgedalmacio/aurral-free-space-guard/releases)
+
 Pauses [Aurral](https://github.com/lklynet/aurral)'s download queue when the disk holding your Library runs low on free space, and resumes it when there is room again. It works like **Minimum Free Space** in [Radarr](https://github.com/Radarr/Radarr) and [Sonarr](https://github.com/Sonarr/Sonarr), and uses the same unit, so you can copy the same number.
 
 ## Install
